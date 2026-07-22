@@ -71,3 +71,12 @@ npx playwright test --grep "@delete"
 npx playwright test --grep "@patch"
 npx playwright test --grep "@options"
 npx playwright show-report
+
+Структура проекта:
+src/
+ helpers
+ builders
+ fixtures
+ services
+tests/
+ api.spec.js
