@@ -60,14 +60,24 @@ EvilTester API Challenges: https://apichallenges.eviltester.com
 34. Проверка запрета DELETE запроса.
 
 Тэги:
-@get @post @put @delete @patch @options
+@get @post @put @delete @patch @options @trace
 
 Запуск:
-npx playwright test
-npx playwright test --grep "@get"
-npx playwright test --grep "@post"
-npx playwright test --grep "@put"
-npx playwright test --grep "@delete"
-npx playwright test --grep "@patch"
-npx playwright test --grep "@options"
-npx playwright show-report
+npm run test            Запуск всех тестов
+npm run test:get        Запуск GET тестов
+npm run test:post       Запуск POST тестов
+npm run test:put        Запуск PUT тестов
+npm run test:patch      Запуск PATCH тестов
+npm run test:delete     Запуск DELETE тестов
+npm run test:options    Запуск OPTIONS тестов
+npm run test:trace      Запуск TRACE тестов 
+npm run report          Запуст отчета
+
+Структура проекта:
+src/
+ helpers
+ builders
+ fixtures
+ services
+tests/
+ api.spec.js

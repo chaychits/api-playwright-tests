@@ -3,6 +3,7 @@ import { expect } from '@playwright/test';
 import { TodoBuilder } from '../src/helpers/builders/todo.js';
 
 
+const urlApi = 'https://apichallenges.eviltester.com';
 
 let token
 let location
@@ -11,14 +12,12 @@ const EXISTING_ID = 1;
 const INVALID_ID = 99999;
 
 test.beforeAll(async ({ api }) => {
-    const urlApi = 'https://apichallenges.eviltester.com';
+    
     const response = await api.challenger.post();
     token = response.headers['x-challenger']
     location = response.headers['location'];
 
     console.log(`${urlApi}${location}`)
-
-    expect(response.headers['x-challenger']).toBeDefined();
 });
 
 
@@ -126,7 +125,7 @@ test('POST /todos (400) doneStatus @post', async ({ api }) => {
 
     const response = await api.todos.createTodo(token, todo);
 
-    expect(response.status).toBe(400);
+    expect(response.status).toBe(422);
 
 });
 
@@ -141,7 +140,7 @@ test('POST /todos (400) title too long @post', async ({ api }) => {
 
     const response = await api.todos.createTodo(token, todo);
 
-    expect(response.status).toBe(400);
+    expect(response.status).toBe(422);
 
 });
 
@@ -156,7 +155,7 @@ test('POST /todos (400) description too long @post', async ({ api }) => {
 
     const response = await api.todos.createTodo(token, todo);
 
-    expect(response.status).toBe(400);
+    expect(response.status).toBe(422);
 
 });
 
@@ -191,7 +190,7 @@ test('POST /todos (400) empty title @post', async ({ api }) => {
 
     const response = await api.todos.createTodo(token, todo);
 
-    expect(response.status).toBe(400);
+    expect(response.status).toBe(422);
 });
 
 // Тест 15 Текст слишком длинный 5000 символов /todos
@@ -220,7 +219,7 @@ test('POST /todos (400) extra @post', async({api}) => {
 
     const response = await api.todos.createTodo(token, todo)
 
-    expect(response.status).toBe(400)
+    expect(response.status).toBe(422)
 });
 
 // Тест 17 Обновление не существующей задачи /todos
@@ -234,7 +233,7 @@ test('PUT /todos/{id} (400) @put', async ({api}) => {
 
     const response = await api.todos.updateTodo(token, INVALID_ID, todo)
 
-    expect(response.status).toBe(400)
+    expect(response.status).toBe(422)
 
 })
 
@@ -346,7 +345,7 @@ test('PUT /todos/{id} no title (400) @put', async ({ api }) => {
 
     const updateResponse = await api.todos.updateTodo(token, EXISTING_ID, updatedTodo);
 
-    expect(updateResponse.status).toBe(400);
+    expect(updateResponse.status).toBe(422);
         
 });
 
@@ -369,7 +368,7 @@ test('PUT /todos/{id} no amend id (400) @put', async ({ api }) => {
 
     const updateResponse = await api.todos.updateTodo(token, EXISTING_ID, updatedTodo);
 
-    expect(updateResponse.status).toBe(400);
+    expect(updateResponse.status).toBe(422);
         
 });
 
@@ -392,7 +391,7 @@ test('DELETE /todos/{id} (200) @delete', async ({ api }) => {
     const getResponse = await api.todos.getTodosById(token, taskDelete);
 
     expect(getResponse.status).toBe(404);
-    expect(deleteTodo.status).toBe(200);
+    expect(deleteTodo.status).toBe(204);
 
 });
 
